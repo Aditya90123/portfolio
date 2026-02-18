@@ -22,6 +22,8 @@ const Navbar = () => {
           e.preventDefault();
           let target = element.getAttribute("data-href");
 
+          if (!target) return;
+
           gsap.to(window, {
             scrollTo: target,
             duration: 1,
