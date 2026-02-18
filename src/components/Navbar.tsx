@@ -1,52 +1,53 @@
 import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";   // ⭐ ADD THIS
+
+
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import "./styles/Navbar.css";
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin); 
 
 const Navbar = () => {
   useEffect(() => {
-    const links = document.querySelectorAll(".header ul a");
+    let links = document.querySelectorAll(".header ul a");
 
-    const handleClick = (e: Event) => {
-      if (window.innerWidth > 1024) {
-        e.preventDefault();
+    links.forEach((elem) => {
+      let element = elem as HTMLAnchorElement;
 
-        const target = (e.currentTarget as HTMLAnchorElement).getAttribute("data-href");
-        if (!target) return;
+      element.addEventListener("click", (e) => {
+        if (window.innerWidth > 1024) {
+          e.preventDefault();
+          let target = element.getAttribute("data-href");
 
-        gsap.to(window, {
-          scrollTo: target,
-          duration: 1,
-          ease: "power2.out",
-        });
-      }
-    };
+          if (!target) return;
 
-    links.forEach(link => link.addEventListener("click", handleClick));
+          gsap.to(window, {
+            scrollTo: target,
+            duration: 1,
+            ease: "power2.out",
+          });
 
-    const handleResize = () => ScrollTrigger.refresh();
-    window.addEventListener("resize", handleResize);
+        }
+      });
+    });
 
-    // ✅ CLEANUP (VERY IMPORTANT)
-    return () => {
-      links.forEach(link => link.removeEventListener("click", handleClick));
-      window.removeEventListener("resize", handleResize);
-    };
+    window.addEventListener("resize", () => {
+      ScrollTrigger.refresh();
+    });
   }, []);
 
   return (
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          <img src="/logo.png" alt="Aditya Logo" className="logo-img" />
+          PROTFOLIO
         </a>
 
         <a
-          href="mailto:aditya_garje@cosmoinstrumentsindia.com"
+          href="mailto:example@mail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
